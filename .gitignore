@@ -4,3 +4,5 @@
 __pycache__/
 *.pyc
 infra/modules/*.json
+*.egg-info/
+data/*.md
