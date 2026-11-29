@@ -21,4 +21,6 @@ class Settings:
 def settings() -> Settings:
     return Settings(
         services_endpoint=_required("AZURE_AI_SERVICES_ENDPOINT"),
+        chat_deployment=_required("CHAT_DEPLOYMENT"),
+
     )
