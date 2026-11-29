@@ -16,11 +16,14 @@ def _required(name: str) -> str:
 @dataclass(frozen=True)
 class Settings:
     services_endpoint: str
+    openai_endpoint: str
+    chat_deployment: str
 
 @lru_cache  # lit la configuration une seule fois, puis réutilise le résultat
 def settings() -> Settings:
     return Settings(
         services_endpoint=_required("AZURE_AI_SERVICES_ENDPOINT"),
+        openai_endpoint=_required("AZURE_OPENAI_ENDPOINT"),
         chat_deployment=_required("CHAT_DEPLOYMENT"),
 
     )
