@@ -5,9 +5,12 @@
 targetScope = 'subscription'
 
 //@metadata({ azd: { type: 'location' } })
-param location string 
+param location string = 'francecentral'
 param environmentName string 
 param principalId string
+
+@description('Région de la ressource Foundry (Content Understanding n\'est pas disponible partout)')
+param foundryLocation string = location 
 
 var token = toLower(uniqueString(subscription().id, environmentName, location))
 var tags = { 'azd-env-name': environmentName, project: 'documind', enddate: '2026-12-31' }
@@ -54,7 +57,7 @@ module foundry 'modules/foundry.bicep' = {
   name: 'foundry'
   scope: rg
   params: {
-    location: location
+    location: foundryLocation
     tags: tags
     token: token
     searchServiceName: search.outputs.name
