@@ -1,0 +1,13 @@
+{
+  "name": "${SEARCH_INDEX}-ds",
+  "type": "azureblob",
+  "credentials": {
+    "connectionString": "ResourceId=${AZURE_STORAGE_ACCOUNT_ID};"
+  },
+  "container": {
+    "name": "${STORAGE_CONTAINER}"
+  },
+  "dataDeletionDetectionPolicy": {
+    "@odata.type": "#Microsoft.Azure.Search.NativeBlobSoftDeleteDeletionDetectionPolicy"
+  }
+}
