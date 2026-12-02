@@ -18,6 +18,12 @@ class Settings:
     services_endpoint: str
     openai_endpoint: str
     chat_deployment: str
+    embedding_deployment: str
+    search_endpoint: str
+    search_index: str
+    storage_account: str
+    storage_account_id: str
+    storage_container: str
 
 @lru_cache  # lit la configuration une seule fois, puis réutilise le résultat
 def settings() -> Settings:
@@ -25,5 +31,10 @@ def settings() -> Settings:
         services_endpoint=_required("AZURE_AI_SERVICES_ENDPOINT"),
         openai_endpoint=_required("AZURE_OPENAI_ENDPOINT"),
         chat_deployment=_required("CHAT_DEPLOYMENT"),
-
+        embedding_deployment=_required("EMBEDDING_DEPLOYMENT"),
+        search_endpoint=_required("AZURE_SEARCH_ENDPOINT"),
+        search_index=os.getenv("SEARCH_INDEX", "documind"),  # valeur par défaut : pas dans le .env
+        storage_account=_required("AZURE_STORAGE_ACCOUNT"),
+        storage_account_id=_required("AZURE_STORAGE_ACCOUNT_ID"),
+        storage_container=_required("STORAGE_CONTAINER"),
     )

@@ -1,0 +1,14 @@
+{
+  "name": "${SEARCH_INDEX}-indexer",
+  "dataSourceName": "${SEARCH_INDEX}-ds",
+  "targetIndexName": "${SEARCH_INDEX}",
+  "skillsetName": "${SEARCH_INDEX}-skillset",
+  "schedule": { "interval": "PT2H" },
+  "parameters": {
+    "configuration": {
+      "dataToExtract": "contentAndMetadata",
+      "imageAction": "generateNormalizedImages",
+      "parsingMode": "default"
+    }
+  }
+}

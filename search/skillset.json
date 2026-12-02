@@ -37,7 +37,7 @@
     {
       "@odata.type": "#Microsoft.Skills.Text.AzureOpenAIEmbeddingSkill",
       "name": "embed",
-      "context": "/document/pages/*,",
+      "context": "/document/pages/*",
       "resourceUri": "${AZURE_OPENAI_ENDPOINT}",
       "deploymentId": "${EMBEDDING_DEPLOYMENT}",
       "modelName": "text-embedding-3-small",
