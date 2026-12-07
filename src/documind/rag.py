@@ -19,6 +19,7 @@ If the sources do not contain the answer, reply: "I can't find this in the compa
 Answer in the language of the question.
 """
 
+MIN_RERANKER_SCORE = 2.0
 
 @dataclass
 class Source:
@@ -44,12 +45,13 @@ def retrieve(question: str, top: int = 5) -> list[Source]:
         select=["title", "chunk"],
         top=top,
     )
-    return [Source(r["title"], r["chunk"], r.get("@search.reranker_score")) for r in results]
+    sources = [Source(r["title"], r["chunk"], r.get("@search.reranker_score")) for r in results]
+    return [s for s in sources if s.score is None or s.score >= MIN_RERANKER_SCORE]
 
 
 def build_context(sources: list[Source]) -> str:
     # Chaque passage est précédé de son titre, pour que le modèle puisse le citer
-    return "\n\n".join(f"[{src.title}]\n{src.chunk}" for src in sources)
+    return "\n\n".join(f"SOURCE: [{src.title}]\n{src.chunk}" for src in sources)
 
 
 def chat_client() -> AzureOpenAI:
