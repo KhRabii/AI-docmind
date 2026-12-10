@@ -24,6 +24,8 @@ class Settings:
     storage_account: str
     storage_account_id: str
     storage_container: str
+    project_endpoint: str
+    search_connection_name: str
 
 @lru_cache  # lit la configuration une seule fois, puis réutilise le résultat
 def settings() -> Settings:
@@ -37,4 +39,6 @@ def settings() -> Settings:
         storage_account=_required("AZURE_STORAGE_ACCOUNT"),
         storage_account_id=_required("AZURE_STORAGE_ACCOUNT_ID"),
         storage_container=_required("STORAGE_CONTAINER"),
+        project_endpoint=_required("AZURE_AI_PROJECT_ENDPOINT"),
+        search_connection_name=os.getenv("SEARCH_CONNECTION_NAME", "search"),
     )

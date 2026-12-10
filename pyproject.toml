@@ -9,7 +9,8 @@ dependencies = [
   "requests>=2.32",
   "openai>=1.68",
   "azure-storage-blob>=12.24",
-  "azure-search-documents>=11.6.0"
+  "azure-search-documents>=11.6.0",
+  "azure-ai-projects>=2.0.0",
 ]
 
 [build-system]
